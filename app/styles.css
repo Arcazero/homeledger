@@ -1,0 +1,180 @@
+/* HomeLedger — household budget site. Warm paper, deep green ink, amber accents. */
+:root {
+  --paper: #faf7ef;
+  --card: #fffdf8;
+  --ink: #22301f;
+  --ink-dim: #5c6656;
+  --line: #e3ddcc;
+  --green: #1d5c3f;
+  --green-dark: #143d2a;
+  --green-pale: #dcebe0;
+  --amber: #b7791f;
+  --amber-pale: #f6e8c8;
+  --red: #a43a2a;
+  --red-pale: #f6dcd6;
+  --corner: 12px;
+  --shade: 0 1px 3px rgba(34, 48, 31, .12), 0 6px 18px rgba(34, 48, 31, .07);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--green); }
+h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 .3rem; letter-spacing: -.01em; }
+h2 { font-size: 1.15rem; margin: 0 0 .6rem; }
+p { margin: 0 0 .8rem; }
+.dim { color: var(--ink-dim); }
+.small { font-size: .85rem; }
+.tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.good { color: var(--green); }
+.bad { color: var(--red); }
+
+/* Header */
+.site-head {
+  background: var(--green-dark);
+  color: #f2f6ef;
+  padding: .7rem 1.2rem .55rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.4rem;
+}
+.logo { display: flex; align-items: baseline; gap: .5rem; text-decoration: none; color: #f2f6ef; }
+.logo-mark {
+  display: inline-grid; place-items: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: #f2c94c; color: var(--green-dark);
+  font-weight: 800; font-size: 1.15rem; align-self: center;
+}
+.logo-name { font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; }
+.logo-tag { font-size: .8rem; opacity: .75; }
+.nav { display: flex; flex-wrap: wrap; gap: .1rem; margin-left: auto; }
+.nav a {
+  color: var(--green-pale); text-decoration: none; font-weight: 600; font-size: .93rem;
+  padding: .35rem .65rem; border-radius: 999px;
+}
+.nav a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.nav a.current { background: #f2c94c; color: var(--green-dark); }
+.month-tag { margin: 0; font-size: .85rem; opacity: .8; font-weight: 600; }
+
+/* Layout */
+#app { max-width: 1080px; margin: 0 auto; padding: 1.4rem 1.2rem 2rem; }
+.intro { margin-bottom: 1.1rem; }
+.tiles { display: grid; gap: 1rem; }
+.tiles-3 { grid-template-columns: repeat(3, 1fr); }
+.tiles-2 { grid-template-columns: repeat(2, 1fr); }
+.tiles-2 + .panel, .tiles-3 + .tiles-2 { margin-top: 1rem; }
+.wide { grid-column: span 2; }
+.panel {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--corner); box-shadow: var(--shade);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+.panel:last-child { margin-bottom: 0; }
+.panel h2 { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+
+/* Figures */
+.figure-label { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); font-weight: 700; }
+.figure-value { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; margin: .15rem 0 .1rem; }
+.figure-note { font-size: .88rem; color: var(--ink-dim); }
+.tag {
+  display: inline-block; font-size: .78rem; font-weight: 700;
+  padding: .1rem .55rem; border-radius: 999px;
+  background: var(--green-pale); color: var(--green-dark);
+}
+.tag.warn { background: var(--amber-pale); color: #7a5200; }
+
+/* Budget meters */
+.meter { height: .6rem; background: #ece7d8; border-radius: 999px; overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--green); border-radius: 999px; }
+.meter > i.warn { background: var(--amber); }
+.meter > i.over { background: var(--red); }
+.cap-row { padding: .55rem 0; border-top: 1px solid var(--line); }
+.cap-row:first-of-type { border-top: 0; }
+.cap-head { display: flex; justify-content: space-between; gap: .6rem; font-weight: 600; }
+.cap-pct { color: var(--ink-dim); font-weight: 400; font-size: .88rem; }
+.cap-row .meter { margin: .35rem 0 .25rem; }
+.cap-foot { font-size: .85rem; color: var(--ink-dim); display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.cap-foot input[type="number"] { width: 7.5rem; }
+
+/* Tables and lists */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: .5rem .35rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-dim); }
+td.right, th.right { text-align: right; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .4rem; vertical-align: baseline; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li {
+  display: flex; gap: .7rem; align-items: baseline;
+  padding: .5rem 0; border-bottom: 1px solid var(--line);
+}
+.rows li:last-child { border-bottom: 0; }
+.rows .grow { flex: 1; min-width: 0; }
+.rows .grow small { display: block; color: var(--ink-dim); font-size: .82rem; }
+.rows .amount { font-weight: 700; white-space: nowrap; }
+.more { margin: .7rem 0 0; }
+
+/* Bills and goals */
+.bill { display: flex; gap: .8rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.bill:last-child { border-bottom: 0; }
+.bill .grow { flex: 1; min-width: 0; }
+.when { font-size: .85rem; color: var(--ink-dim); }
+.when.soon { color: var(--amber); font-weight: 700; }
+.when.late { color: var(--red); font-weight: 700; }
+.goal .meter { margin-top: .3rem; }
+
+/* Forms */
+.form-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end; margin-top: .6rem; }
+label.field { display: grid; gap: .2rem; font-size: .85rem; font-weight: 600; color: var(--ink-dim); }
+input, select, textarea {
+  font: inherit; color: var(--ink);
+  border: 1px solid #c9c2ab; border-radius: 8px;
+  padding: .45rem .6rem; background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border: 0; border-radius: 999px; padding: .5rem 1.05rem;
+  background: var(--green); color: #fff;
+}
+button:hover { background: var(--green-dark); }
+button.btn-ghost { background: transparent; color: var(--green); border: 1.5px solid var(--green); padding: .4rem .9rem; }
+button.btn-ghost:hover { background: var(--green-pale); }
+button.btn-danger { background: transparent; color: var(--red); border: 1.5px solid var(--red); padding: .35rem .8rem; font-size: .88rem; }
+button.btn-small { padding: .3rem .75rem; font-size: .88rem; }
+.tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: .8rem; }
+.tools input[type="search"] { flex: 1; min-width: 11rem; }
+.tools select { min-width: 9rem; }
+.blank { color: var(--ink-dim); padding: .8rem 0; }
+.key { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .88rem; margin-top: .5rem; }
+.key .dot { margin-right: .3rem; }
+canvas.graph { width: 100%; height: auto; display: block; }
+.site-foot { max-width: 1080px; margin: 0 auto; padding: 0 1.2rem 2rem; color: var(--ink-dim); font-size: .88rem; }
+.fine-print { font-size: .8rem; opacity: .8; }
+.notice {
+  background: var(--green-pale); border: 1px solid #b9d6c2; color: var(--green-dark);
+  border-radius: 10px; padding: .6rem .9rem; margin-bottom: 1rem; font-weight: 600;
+}
+.facts { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; font-size: .95rem; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+
+/* Phone layout */
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  #app { padding: 1rem .85rem 1.6rem; }
+  .tiles-3, .tiles-2 { grid-template-columns: 1fr; }
+  .wide { grid-column: span 1; }
+  .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; flex-wrap: nowrap; padding-bottom: .2rem; }
+  .nav a { white-space: nowrap; }
+  .month-tag { display: none; }
+  .figure-value { font-size: 1.6rem; }
+  th:nth-child(2), td:nth-child(2) { display: none; }
+  h1 { font-size: 1.45rem; }
+}
