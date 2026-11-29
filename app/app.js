@@ -15,6 +15,7 @@ const app = document.getElementById('app');
 const monthTag = document.getElementById('month-tag');
 let notice = '';
 let txFilter = { q: '', cat: '' };
+let lastPage = null;
 
 function newId(prefix) {
   return prefix + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
@@ -73,7 +74,12 @@ function render() {
   notice = '';
   monthTag.textContent = monthLabel(state.month);
   paintCharts(page);
-  window.scrollTo(0, 0);
+  // Only jump back to the top when the section itself changes. Typing in the
+  // search box, picking a category or changing a budget limit re-renders the
+  // same page, and scrolling to the top on every keystroke threw the reader
+  // out of the list they were looking at.
+  if (page !== lastPage) window.scrollTo(0, 0);
+  lastPage = page;
 }
 
 function readForm(form) {

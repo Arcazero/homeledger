@@ -163,6 +163,7 @@ export function billsPage(state) {
     if (bill.paid) return '<span class="when">Paid</span>';
     if (bill.due < today) return '<span class="when late">Overdue · ' + safe(bill.due) + '</span>';
     const days = Math.round((new Date(bill.due) - new Date(today)) / 86400000);
+    if (days === 0) return '<span class="when soon">Due today · ' + safe(bill.due) + '</span>';
     if (days <= 3) return '<span class="when soon">Due in ' + days + ' day' + (days === 1 ? '' : 's') + ' · ' + safe(bill.due) + '</span>';
     return '<span class="when">Due ' + safe(bill.due) + '</span>';
   }
@@ -206,14 +207,18 @@ export function goalsPage(state) {
     + '<div class="tiles tiles-2">'
     + state.aims.map((goal) => {
       const p = Math.round((goal.saved / goal.target) * 100);
+      const funded = goal.saved >= goal.target;
       return '<section class="panel goal"><h2>' + safe(goal.name) + '</h2>'
         + '<p class="dim small">' + safe(goal.note || '') + '</p>'
         + '<p class="tabular"><strong>' + fmt(goal.saved) + '</strong> of ' + fmt(goal.target) + ' · ' + p + '%</p>'
         + '<div class="meter"><i style="width:' + Math.min(100, p) + '%"></i></div>'
-        + '<p class="small">' + fmt(goal.target - goal.saved) + ' to go.</p>'
-        + '<form class="form-row" data-form="add-saving" data-id="' + goal.id + '">'
-        + '<label class="field"><span>Add savings ($)</span><input type="number" name="amount" step="1" min="1" max="' + (goal.target - goal.saved) + '" placeholder="50" required></label>'
-        + '<button type="submit">Add</button></form></section>';
+        + '<p class="small">' + (funded ? 'Fully funded.' : fmt(goal.target - goal.saved) + ' to go.') + '</p>'
+        + (funded
+          ? '<p class="small"><span class="tag">Goal reached</span> Nothing more to save here.</p>'
+          : '<form class="form-row" data-form="add-saving" data-id="' + goal.id + '">'
+          + '<label class="field"><span>Add savings ($)</span><input type="number" name="amount" step="1" min="1" max="' + (goal.target - goal.saved) + '" placeholder="50" required></label>'
+          + '<button type="submit">Add</button></form>')
+        + '</section>';
     }).join('')
     + '</div>'
     + '<section class="panel"><h2>Start a new goal</h2>'
